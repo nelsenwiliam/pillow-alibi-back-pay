@@ -19,7 +19,10 @@ def output_path() -> Path:
 
 
 def main() -> None:
+    # Gate guard: the brief wants one tight line, 1-160 characters,
+    # with no embedded newline sneaking a second line into entry.txt.
     assert 1 <= len(LINE) <= 160, len(LINE)
+    assert "\n" not in LINE and LINE == LINE.strip()
     path = output_path()
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(LINE + "\n", encoding="utf-8")
